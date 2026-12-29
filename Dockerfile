@@ -1,4 +1,7 @@
 FROM nginx:1.27-alpine
-COPY nginx.conf.template /etc/nginx/templates/default.conf.template
-ENV PORT=8080
-EXPOSE 8080
+RUN apk add --no-cache openssh-client ca-certificates
+COPY nginx.conf /etc/nginx/conf.d/default.conf
+COPY entrypoint.sh /entrypoint.sh
+RUN chmod +x /entrypoint.sh
+EXPOSE 80 8080
+ENTRYPOINT ["/entrypoint.sh"]
